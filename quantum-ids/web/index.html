@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum IDS - Network Intrusion Detection</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Quantum Neural Network IDS</h1>
+            <p class="subtitle">Real-Time Network Intrusion Pattern Detection</p>
+        </header>
+
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-label">System Status:</span>
+                <span id="system-status" class="status-value status-active">Active</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Detection Threshold:</span>
+                <span id="threshold-value" class="status-value">0.50</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">WebSocket:</span>
+                <span id="ws-status" class="status-value">Disconnected</span>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Statistics Cards -->
+            <div class="card">
+                <h3>📊 Detection Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="total-packets">0</div>
+                        <div class="stat-label">Total Packets</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="intrusions-detected">0</div>
+                        <div class="stat-label">Intrusions Detected</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="detection-rate">0%</div>
+                        <div class="stat-label">Detection Rate</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="avg-processing-time">0ms</div>
+                        <div class="stat-label">Avg Processing Time</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Packet Form -->
+            <div class="card">
+                <h3>🧪 Test Detection</h3>
+                <form id="test-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Source IP:</label>
+                            <input type="text" id="src-ip" value="192.168.1.100" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Destination IP:</label>
+                            <input type="text" id="dst-ip" value="10.0.0.1" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Source Port:</label>
+                            <input type="number" id="src-port" value="54321" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Destination Port:</label>
+                            <input type="number" id="dst-port" value="80" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Protocol:</label>
+                            <select id="protocol">
+                                <option value="tcp">TCP</option>
+                                <option value="udp">UDP</option>
+                                <option value="icmp">ICMP</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Service:</label>
+                            <select id="service">
+                                <option value="http">HTTP</option>
+                                <option value="https">HTTPS</option>
+                                <option value="ftp">FTP</option>
+                                <option value="ssh">SSH</option>
+                                <option value="dns">DNS</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Analyze Packet</button>
+                    <button type="button" class="btn btn-secondary" id="simulate-attack">Simulate Attack</button>
+                </form>
+            </div>
+
+            <!-- Recent Alerts -->
+            <div class="card full-width">
+                <h3>🚨 Recent Intrusion Alerts</h3>
+                <div id="alerts-container" class="alerts-list">
+                    <p class="no-data">No intrusions detected yet</p>
+                </div>
+            </div>
+
+            <!-- Threat Level Distribution -->
+            <div class="card">
+                <h3>⚠️ Threat Level Distribution</h3>
+                <div id="threat-chart" class="chart-container">
+                    <div class="threat-bar">
+                        <span class="threat-label">Critical</span>
+                        <div class="threat-progress">
+                            <div class="threat-fill critical" id="critical-bar" style="width: 0%"></div>
+                        </div>
+                        <span class="threat-count" id="critical-count">0</span>
+                    </div>
+                    <div class="threat-bar">
+                        <span class="threat-label">High</span>
+                        <div class="threat-progress">
+                            <div class="threat-fill high" id="high-bar" style="width: 0%"></div>
+                        </div>
+                        <span class="threat-count" id="high-count">0</span>
+                    </div>
+                    <div class="threat-bar">
+                        <span class="threat-label">Medium</span>
+                        <div class="threat-progress">
+                            <div class="threat-fill medium" id="medium-bar" style="width: 0%"></div>
+                        </div>
+                        <span class="threat-count" id="medium-count">0</span>
+                    </div>
+                    <div class="threat-bar">
+                        <span class="threat-label">Low</span>
+                        <div class="threat-progress">
+                            <div class="threat-fill low" id="low-bar" style="width: 0%"></div>
+                        </div>
+                        <span class="threat-count" id="low-count">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attack Types -->
+            <div class="card">
+                <h3>🎯 Attack Type Distribution</h3>
+                <div id="attack-types" class="attack-list">
+                    <p class="no-data">No attacks detected yet</p>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="card full-width">
+                <h3>⚙️ System Controls</h3>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="threshold-slider">Detection Threshold: <span id="threshold-display">0.50</span></label>
+                        <input type="range" id="threshold-slider" min="0" max="100" value="50" step="1">
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-success" id="refresh-stats">Refresh Statistics</button>
+                        <button class="btn btn-warning" id="reset-stats">Reset Statistics</button>
+                        <button class="btn btn-info" id="export-data">Export Data</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Quantum Neural Network for Real-Time Network Intrusion Pattern Detection</p>
+            <p>Powered by Qiskit & TensorFlow</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
